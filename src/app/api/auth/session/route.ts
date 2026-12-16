@@ -3,7 +3,7 @@ import { adminAuth, C, db, nowIso } from "@/lib/firebase/admin";
 import { env } from "@/lib/env";
 import { SESSION_COOKIE, SESSION_DAYS } from "@/lib/session";
 
-// Exchanges the Firebase ID token from email-link sign-in for an httpOnly session cookie.
+// Exchanges the Firebase ID token (Google or email/password sign-in) for an httpOnly session cookie.
 // Only people an admin has added (or BOOTSTRAP_ADMIN_EMAILS) get a session.
 export async function POST(request: Request) {
   const { idToken } = (await request.json().catch(() => ({}))) as { idToken?: string };
@@ -19,7 +19,11 @@ export async function POST(request: Request) {
   if (Date.now() / 1000 - decoded.auth_time > 300) {
     return Response.json({ error: "Sign in again" }, { status: 401 });
   }
-  const email = (decoded.email ?? "").toLowerCase();
+  // Unverified addresses could belong to anyone, so they never get access (and can't claim an admin email).
+  if (!decoded.email || !decoded.email_verified) {
+    return Response.json({ error: "Verify your email address first, then sign in again." }, { status: 403 });
+  }
+  const email = decoded.email.toLowerCase();
   const profiles = db().collection(C.profiles);
   let profile = await profiles.doc(decoded.uid).get();
 

@@ -85,7 +85,7 @@ export async function inviteUser(formData: FormData) {
     { merge: true },
   );
   revalidatePath("/admin/users");
-  redirect(`/admin/users?ok=${encodeURIComponent(`${email.data} can now sign in with an email link`)}`);
+  redirect(`/admin/users?ok=${encodeURIComponent(`${email.data} can now sign in. They use Continue with Google, or Forgot password to set a password`)}`);
 }
 
 export async function updateUser(formData: FormData) {

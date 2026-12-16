@@ -34,7 +34,7 @@ Stored per day for every account, campaign, ad set and ad (`insights_daily`), al
 - The browser never reads Firestore directly: `firestore.rules` denies all access, and every page and action reads data on the server with the Firebase Admin SDK after checking the user's role (`src/lib/dal.ts`). Client users are always limited to their own client.
 - Meta user and Page tokens are encrypted with AES-256-GCM (`TOKEN_ENCRYPTION_KEY`) before they are stored.
 - Graph calls send the token in a header and add `appsecret_proof`.
-- Sign-in is a Firebase email link, exchanged for a 14-day httpOnly session cookie. Only emails an admin has added (or `BOOTSTRAP_ADMIN_EMAILS`) get a session.
+- Sign-in is Continue with Google or email + password (Firebase Auth), exchanged for a 14-day httpOnly session cookie. Only verified emails an admin has added (or `BOOTSTRAP_ADMIN_EMAILS`) get a session; password accounts must confirm their email first.
 - Webhook POSTs are rejected unless `X-Hub-Signature-256` matches. Cron routes require `CRON_SECRET`.
 
 ## Setup (Firebase project `thedscraft-media-onboarding`)
@@ -42,7 +42,7 @@ Stored per day for every account, campaign, ad set and ad (`insights_daily`), al
 Already done: web app registered, Firestore created in asia-south1 with rules and indexes deployed, Email/Password auth enabled, `.env.local` filled in.
 
 Still to do:
-1. **Turn on email-link sign-in**: Firebase console → Authentication → Sign-in method → Email/Password → enable *Email link (passwordless sign-in)* → Save.
+1. **Authorized domains**: Firebase console → Authentication → Settings → Authorized domains must list `localhost` (for this PC) and `theascraft-media-tracking.vercel.app`. Google and Email/Password sign-in are already enabled.
 2. **Server key**: Firebase console → Project settings → Service accounts → *Generate new private key*. Save the file as `firebase-service-account.json` in this folder. Never share or commit it.
 3. **Sign in** at http://localhost:3000 with an email in `BOOTSTRAP_ADMIN_EMAILS`. That account becomes admin.
 4. **Meta app** (developers.facebook.com, type *Business*), then put `META_APP_ID` and `META_APP_SECRET` in `.env.local`:

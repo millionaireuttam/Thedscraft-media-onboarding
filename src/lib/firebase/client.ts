@@ -3,7 +3,7 @@
 import { getApps, initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
-// Public web config (safe to ship to the browser). Used only for email-link sign-in;
+// Public web config (safe to ship to the browser). Used only for sign-in (Google, email/password);
 // the browser never talks to Firestore directly.
 const config = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,

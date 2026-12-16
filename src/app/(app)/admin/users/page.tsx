@@ -56,7 +56,7 @@ async function UsersContent({ searchParams }: { searchParams: PageProps<"/admin/
           <RoleFields clients={clients ?? []} />
           <button className="btn">Add user</button>
         </form>
-        <p className="mt-2 text-xs text-zinc-500">They sign in at the login page with a magic link sent to this email.</p>
+        <p className="mt-2 text-xs text-zinc-500">They sign in with Continue with Google (if this is a Google address), or click Forgot password on the login page to set a password.</p>
       </Card>
       <Card title="All users">
         <div className="flex flex-col divide-y divide-zinc-100">

@@ -1,6 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { cache } from "react";
 import { adminAuth, C, db } from "./firebase/admin";
 import { SESSION_COOKIE } from "./session";
@@ -21,6 +22,8 @@ export type Profile = { email: string; full_name: string | null; role: Role; cli
 export const getCurrentUser = cache(async (): Promise<CurrentUser> => {
   const cookie = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!cookie) redirect("/login");
+  // Checking the session reads the clock (token expiry), so it must run per request, not at prerender.
+  await connection();
   let uid: string;
   try {
     uid = (await adminAuth().verifySessionCookie(cookie, true)).uid;

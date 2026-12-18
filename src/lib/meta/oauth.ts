@@ -24,7 +24,10 @@ export function loginDialogUrl(state: string) {
   url.searchParams.set("client_id", env.metaAppId);
   url.searchParams.set("redirect_uri", redirectUri());
   url.searchParams.set("state", state);
-  url.searchParams.set("scope", META_SCOPES.join(","));
+  // Facebook Login for Business uses a configuration (set up in the Meta app dashboard)
+  // that holds the permissions; classic Facebook Login takes them as a scope list.
+  if (env.metaLoginConfigId) url.searchParams.set("config_id", env.metaLoginConfigId);
+  else url.searchParams.set("scope", META_SCOPES.join(","));
   url.searchParams.set("response_type", "code");
   return url.toString();
 }

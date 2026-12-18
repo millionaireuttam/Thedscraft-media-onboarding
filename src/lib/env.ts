@@ -19,6 +19,10 @@ export const env = {
   get metaWebhookVerifyToken() {
     return required("META_WEBHOOK_VERIFY_TOKEN");
   },
+  /** Facebook Login for Business configuration ID (optional; falls back to a scope list). */
+  get metaLoginConfigId() {
+    return process.env.META_LOGIN_CONFIG_ID || "";
+  },
   get metaGraphVersion() {
     return process.env.META_GRAPH_VERSION || "v24.0";
   },
